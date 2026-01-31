@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda - Diskominfo Cianjur</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Font: Montserrat -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- File CSS -->
+  <link rel="stylesheet" href="/css/style.css">
+
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .page-wrapper {
+      padding-left: 2cm;
+      padding-right: 2cm;
+    }
+
+    .banner-beranda {
+      display: block;
+      width: 100%;
+      margin: 0;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .sambutan h5 {
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 2px;
+      letter-spacing: 0.5px;
+    }
+
+    .sambutan h3 {
+      font-size: 25px;
+      font-weight: 800;
+      color: #1a1a1a;
+      margin-top: 0;
+      line-height: 1.1;
+    }
+
+    .sambutan p {
+      font-size: 16px;
+      color: #555;
+      margin-top: 10px;
+    }
+
+    /* === Gaya 3 Kolom Bawah === */
+    .beranda-tiga-kolom {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 40px 2cm;
+      background-color: #f8f9fa;
+      flex-wrap: wrap;
+    }
+
+    .beranda-box {
+      flex: 1;
+      min-width: 300px;
+      background: #fff;
+      border: 2px solid #1abc9c;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .beranda-box h4 {
+      color: #1abc9c;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .beranda-box ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 15px;
+    }
+
+    .beranda-box ul li a {
+      text-decoration: none;
+      color: #333;
+      display: block;
+      margin-bottom: 8px;
+      transition: 0.3s;
+    }
+
+    .beranda-box ul li a:hover {
+      color: #1abc9c;
+      text-decoration: underline;
+    }
+
+    #calendar table {
+      width: 100%;
+      font-size: 14px;
+    }
+
+    #calendar th {
+      background: #1abc9c;
+      color: white;
+      padding: 5px;
+    }
+
+    #calendar td {
+      padding: 6px;
+    }
+
+    @media (max-width: 991px) {
+      .beranda-tiga-kolom {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body style="padding-top: 80px;">
+
+  <!-- Navbar -->
+  <%- include("partials/navbar") %>
+
+  <!-- Konten utama -->
+  <div class="page-wrapper">
+
+    <div class="container text-center mt-5 sambutan">
+      <img src="/image/diskominfo.png" alt="Logo Diskominfo" class="mb-3" style="width:170px;">
+      <h5>SELAMAT DATANG DI PORTAL RESMI</h5>
+      <h3>DISKOMINFO KABUPATEN CIANJUR</h3>
+      <p>Menyediakan informasi publik, berita terkini, dan layanan digital untuk masyarakat Cianjur.</p>
+    </div>
+
+    <!-- Banner beranda -->
+    <div class="mt-4 mb-4">
+      <img src="/image/banerberanda.png" class="banner-beranda" alt="Banner Diskominfo">
+    </div>
+
+ <!-- Tentang Kami -->
+<section class="py-4" style="background-color: #fff; margin-top:-5px;">
+  <div class="container-fluid px-0" style="padding-left:1cm; padding-right:1cm;">
+
+    <div class="d-flex justify-content-between align-items-end mb-3">
+      <div>
+        <h2 class="fw-bold mb-0" style="color: #1abc9c;">Tentang Kami</h2>
+        <p class="text-secondary mb-0">Profil Dinas Komunikasi dan Informatika Kabupaten Cianjur</p>
+      </div>
+      <a href="/sejarah" class="btn btn-outline-success fw-semibold" style="border-radius:8px;">
+        Selengkapnya <i class="bi bi-box-arrow-up-right"></i>
+      </a>
+    </div>
+
+    <hr style="height:2px; background-color: #1abc9c; opacity:0.4; border:none; margin-top:-5px;">
+
+    <div class="mt-4 p-4 rounded-3" style="background-color:#fff; border:2px solid #1abc9c;">
+      <p class="mb-0" style="text-align:justify; font-size:16px; line-height:1.8;">
+        Dinas Komunikasi dan Informatika Kabupaten Cianjur (Diskominfo Cianjur) dibentuk sebagai perangkat daerah 
+        yang memiliki peran strategis dalam penyelenggaraan urusan pemerintahan di bidang komunikasi, informatika, 
+        persandian, dan statistik. Pembentukan Diskominfo Cianjur didasarkan pada Peraturan Bupati Cianjur Nomor 74 Tahun 2016 
+        tentang Kedudukan, Susunan Organisasi, Tugas dan Fungsi, serta Tata Kerja Dinas Komunikasi, Informatika, Persandian, dan Statistik. 
+        Sebagai perangkat daerah, Diskominfo Cianjur mempunyai tugas pokok membantu Bupati dalam menyelenggarakan 
+        urusan pemerintahan bidang komunikasi dan informatika, persandian, dan statistik, serta melaksanakan tugas 
+        pembantuan sesuai peraturan yang berlaku.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Carousel -->
+<div id="carouselBanner" class="carousel slide mt-5" data-bs-ride="carousel" data-bs-interval="3000">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="/image/ban 1.png" class="d-block w-100" alt="Slide 1">
+    </div>
+    <div class="carousel-item">
+      <img src="/image/ban 1.png" class="d-block w-100" alt="Slide 2">
+    </div>
+    <div class="carousel-item">
+      <img src="/image/ban 1.png" class="d-block w-100" alt="Slide 3">
+    </div>
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselBanner" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselBanner" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+  </div> <!-- penutup page-wrapper -->
+
+  <!-- === BAGIAN INFORMASI BERITA (GANTI LAYANAN PUBLIK) === -->
+<!-- === BAGIAN INFORMASI BERITA (GANTI LAYANAN PUBLIK) === -->
+<section class="beranda-berita" style="padding: 40px 2cm; background-color: #fff;">
+
+  <div class="d-flex justify-content-between align-items-end mb-3">
+    <div>
+      <h2 class="fw-bold mb-0" style="color:#1abc9c;">Informasi</h2>
+      <p class="text-secondary mb-0">Artikel, Berita, dan Pengumuman terbaru Diskominfo Cianjur</p>
+    </div>
+    <a href="/berita" class="btn btn-outline-success fw-semibold" style="border-radius:8px;">
+      Lihat Semua Berita <i class="bi bi-box-arrow-up-right"></i>
+    </a>
+  </div>
+  <div class="row mt-4 g-3" style="margin:0;">
+     <hr style="height:2px; background-color: #1abc9c; opacity:0.4; border:none; margin-top:-5px;">
+
+    
+
+  <!-- Kolom Kanan: Artikel -->
+<div class="col-lg-3 col-md-12">
+  <div class="p-3"
+       style="background:#fff; border:2px solid #1abc9c; border-radius:10px; height:100%;">
+
+    <h5 class="fw-bold text-success mb-3">Artikel</h5>
+
+    <style>
+      .artikel-list{
+        max-height:350px;
+        overflow-y:auto;
+      }
+
+      /* L = Link (awal) */
+      .artikel-link:link{
+        color:#000;
+        font-weight:700;
+      }
+
+      /* V = Visited (setelah diklik, balik hitam) */
+      .artikel-link:visited{
+        color:#000;
+      }
+
+      /* H = Hover */
+      .artikel-link:hover{
+        color:#0d6efd;
+        text-decoration:underline;
+      }
+
+      /* A = Active (SAAT DIKLIK / DITEKAN) */
+      .artikel-link:active{
+        color:#0d6efd;
+      }
+    </style>
+
+    <div class="artikel-list">
+
+      <div class="mb-3">
+        <a href="https://www.komdigi.go.id/berita/artikel-gpr/detail/upaya-sinergi-pentahelix-berhasil-bangun-jembatan-sementara-di-gayo-lues"
+           class="artikel-link text-decoration-none d-block" target="_blank">
+          Upaya Sinergi Pentahelix Berhasil Bangun Jembatan Sementara di Gayo Lues
+        </a>
+        <small class="text-secondary">24 Desember 2025</small>
+      </div>
+
+      <div class="mb-3">
+        <a href="https://www.komdigi.go.id/berita/artikel-gpr/detail/semangat-natal-pemerintah-dan-masyarakat-bersinergi-lakukan-pembersihan-lingkungan-pascabanjir-di-kota-langsa"
+           class="artikel-link text-decoration-none d-block" target="_blank">
+          Semangat Natal, Pemerintah dan Masyarakat Bersinergi Lakukan Pembersihan Lingkungan Pascabanjir di Kota Langsa
+        </a>
+        <small class="text-secondary">25 Desember 2025</small>
+      </div>
+
+      <div class="mb-3">
+        <a href="https://www.komdigi.go.id/berita/artikel-gpr/detail/sebanyak-794-tenaga-kesehatan-dikerahkan-bagi-masyarakat-di-aceh"
+           class="artikel-link text-decoration-none d-block" target="_blank">
+          Sebanyak 794 Tenaga Kesehatan Dikerahkan Bagi Masyarakat di Aceh
+        </a>
+        <small class="text-secondary">Desember 2025</small>
+      </div>
+
+      <div class="mb-3">
+        <a href="https://www.komdigi.go.id/berita/artikel-gpr/detail/pemulihan-fisik-dan-psikososial-jadi-fokus-utama-pemerintah-di-kabupaten-agam"
+           class="artikel-link text-decoration-none d-block" target="_blank">
+          Pemulihan Fisik dan Psikososial Jadi Fokus Utama Pemerintah di Kabupaten Agam
+        </a>
+        <small class="text-secondary">Desember 2025</small>
+      </div>
+
+      <div class="mb-3">
+        <a href="https://www.komdigi.go.id/berita/artikel-gpr/detail/mobil-tangki-air-distribusikan-air-bersih-untuk-masyarakat-tapanuli-tengah"
+           class="artikel-link text-decoration-none d-block" target="_blank">
+          Mobil Tangki Air Distribusikan Air Bersih untuk Masyarakat Tapanuli Tengah
+        </a>
+        <small class="text-secondary">Desember 2025</small>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+    <!-- Kolom Tengah: Slider Berita Utama -->
+<div class="col-lg-6 col-md-12">
+  <div id="carouselBeritaUtama" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner" style="border-radius:10px; overflow:hidden;">
+
+      <!-- Berita 1 -->
+      <a href="/detail-berita/berita1" class="text-decoration-none">
+        <div class="carousel-item active">
+          <img src="/image/112.jpeg"
+               class="d-block w-100"
+               alt="Soft Launching Call Center 112"
+               style="height:410px; object-fit:cover;">
+          <div class="carousel-caption text-start"
+               style="background:rgba(0,0,0,0.6); padding:20px; border-radius:6px;">
+            <h5 class="fw-bold text-white">
+              SOFT LAUNCHING CALL CENTER 112 FAST RESPON
+            </h5>
+            <p class="mb-0 text-light" style="font-size:14px;">
+              Pemerintah Kabupaten Cianjur secara resmi meluncurkan layanan Call Center 112 sebagai layanan darurat terpadu.
+            </p>
+          </div>
+        </div>
+      </a>
+
+      <!-- Berita 2 -->
+      <a href="/detail-berita/berita2" class="text-decoration-none">
+        <div class="carousel-item">
+          <img src="/image/pawai.jpg"
+               class="d-block w-100"
+               alt="Karnaval Lengkah Ka Jaman Anyar"
+               style="height:410px; object-fit:cover;">
+          <div class="carousel-caption text-start"
+               style="background:rgba(0,0,0,0.6); padding:20px; border-radius:6px;">
+            <h5 class="fw-bold text-white">
+              Karnaval Lengkah Ka Jaman Anyar Cianjur
+            </h5>
+            <p class="mb-0 text-light" style="font-size:14px;">
+              Karnaval budaya yang menampilkan kreativitas masyarakat Cianjur dalam menyongsong era modern.
+            </p>
+          </div>
+        </div>
+      </a>
+
+      <!-- Berita 3 -->
+      <a href="/detail-berita/berita3" class="text-decoration-none">
+        <div class="carousel-item">
+          <img src="/image/operasi-pasar.jpeg"
+               class="d-block w-100"
+               alt="Operasi Pasar Nataru"
+               style="height:410px; object-fit:cover;">
+          <div class="carousel-caption text-start"
+               style="background:rgba(0,0,0,0.6); padding:20px; border-radius:6px;">
+            <h5 class="fw-bold text-white">
+              Pemkab Cianjur Gelar Operasi Pasar Jelang Nataru
+            </h5>
+            <p class="mb-0 text-light" style="font-size:14px;">
+              Pemerintah Kabupaten Cianjur menggelar operasi pasar guna menjaga stabilitas harga bahan pokok.
+            </p>
+          </div>
+        </div>
+      </a>
+
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselBeritaUtama" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselBeritaUtama" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+</div>
+
+     <!-- Kolom Kanan: Pengumuman -->
+<!-- Kolom Kanan: Pengumuman -->
+<div class="col-lg-3 col-md-12">
+  <div class="p-3"
+       style="background:#fff; border:2px solid #1abc9c; border-radius:10px; height:100%;">
+
+    <h5 class="fw-bold text-success mb-3">Pengumuman</h5>
+
+    <div class="berita-terbaru-list text-center">
+      <p class="text-secondary mb-0">
+      TIDAK ADA PENGUMUMAN UNTUK SAAT INI
+      </p>
+    </div>
+
+  </div>
+</div>
+
+  </div>
+</section>
+<!-- === AKHIR INFORMASI BERITA === -->
+
+  <!-- Footer -->
+  <%- include("partials/footer") %>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Layanan - Diskominfo Cianjur</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    /* ---------- Layout dasar & jarak navbar ---------- */
+    body {
+      background-color: #f8f9fa;
+      /* pastikan tinggi navbar fixed sekitar 120px + jarak 1cm */
+      padding-top: calc(120px + 1cm);
+      margin: 0;
+      font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* ---------- Header hijau (persis seperti Visi & Misi) ---------- */
+    .header-wrapper {
+      display: flex;
+      justify-content: center;
+      padding: 0 2cm;     /* jarak kiri-kanan 2cm */
+      margin: 0 0 30px 0; /* jarak bawah header */
+    }
+
+    .header-visimisi {
+      background: #1abc9c;
+      color: white;
+      padding: 40px;
+      border-radius: 10px;
+      width: 100%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .header-visimisi h2 {
+      margin: 0 0 6px 0;
+      font-weight: 700;
+    }
+
+    .header-visimisi .breadcrumb {
+      background: none;
+      margin-bottom: 0;
+      padding: 0;
+    }
+
+    .header-visimisi .breadcrumb-item a {
+      color: #ffffff !important;
+      text-decoration: none;
+    }
+    .header-visimisi .breadcrumb-item a:hover {
+      text-decoration: underline;
+      opacity: 0.9;
+    }
+
+    /* ---------- Konten layanan (langsung, tanpa container putih) ---------- */
+    main.layanan-main {
+      margin: 0 2cm;     /* RATA KIRI-KANAN 2cm */
+      padding-bottom: 40px;
+    }
+
+    .layanan-grid {
+      margin-top: 8px;
+    }
+
+    .card {
+      border: none;
+      border-radius: 12px;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+    .card .card-body i {
+      font-size: 48px;
+      line-height: 1;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .btn-primary {
+      background-color: #1abc9c;
+      border: none;
+    }
+    .btn-primary:hover {
+      background-color: #16a085;
+    }
+
+    /* ---------- Footer full-width override (pastikan partial tetap full) ---------- */
+    footer {
+      width: 100% !important;
+      margin: 0 !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      box-sizing: border-box;
+    }
+    /* jika partial men-set fixed padding, override padding agar tampak full */
+    footer > .container {
+      max-width: 100% !important;
+      padding-left: 2cm;
+      padding-right: 2cm;
+    }
+
+    /* ---------- Responsif: ubah padding/margin cm → px di layar kecil ---------- */
+    @media (max-width: 992px) {
+      .header-wrapper,
+      main.layanan-main,
+      footer > .container {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+      }
+    }
+
+    @media (max-width: 576px) {
+      body {
+        padding-top: 160px; /* agar jarak atas lebih aman di hp */
+      }
+      .header-visimisi {
+        padding: 22px;
+      }
+      .card .card-body i {
+        font-size: 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR (partial) -->
+  <%- include("partials/navbar") %>
+
+  <!-- HEADER HIJAU (sama persis style dengan Visi & Misi) -->
+  <div class="header-wrapper">
+    <div class="header-visimisi">
+      <h2 class="fw-bold">LAYANAN PUBLIK</h2>
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb text-white mb-0">
+          <li class="breadcrumb-item">
+            <a href="/" class="text-white text-decoration-none">Beranda</a>
+          </li>
+          <li class="breadcrumb-item active text-white" aria-current="page">Layanan</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- MAIN: konten layanan langsung (tidak memakai container putih) -->
+  <main class="layanan-main">
+    <div class="row layanan-grid g-4">
+      <!-- TTE -->
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100 text-center">
+          <div class="card-body">
+            <i class="bi bi-pencil-square text-primary"></i>
+            <h5 class="card-title fw-bold">Tanda Tangan Elektronik (TTE)</h5>
+            <p class="mb-3">Koordinasi melalui Bidang Persandian Diskominfo Kabupaten Cianjur.</p>
+            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#tteModal">Selengkapnya</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-domain & Hosting -->
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100 text-center">
+          <div class="card-body">
+            <i class="bi bi-hdd-network text-success"></i>
+            <h5 class="card-title fw-bold">Sub-domain & Hosting</h5>
+            <p class="mb-3">Layanan sub-domain <strong>cianjurkab.go.id</strong> & hosting di server Diskominfo.</p>
+            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#subdomainModal">Selengkapnya</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Email ASN -->
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100 text-center">
+          <div class="card-body">
+            <i class="bi bi-envelope-at text-danger"></i>
+            <h5 class="card-title fw-bold">Email ASN</h5>
+            <p class="mb-3">Pembuatan email resmi ASN dengan akhiran <strong>@cianjurkab.go.id</strong>.</p>
+            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#emailModal">Selengkapnya</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Penyimpanan Cloud -->
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100 text-center">
+          <div class="card-body">
+            <i class="bi bi-cloud-arrow-up text-info"></i>
+            <h5 class="card-title fw-bold">Penyimpanan Cloud</h5>
+            <p class="mb-3">Akun cloud untuk perangkat daerah/ASN seperti Google Drive.</p>
+            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#cloudModal">Selengkapnya</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fasilitasi Video Conference -->
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100 text-center">
+          <div class="card-body">
+            <i class="bi bi-camera-video text-warning"></i>
+            <h5 class="card-title fw-bold">Fasilitasi Video Conference</h5>
+            <p class="mb-3">Dukungan Zoom Meeting bagi perangkat daerah.</p>
+            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#viconModal">Selengkapnya</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PPID -->
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100 text-center">
+          <div class="card-body">
+            <i class="bi bi-archive text-secondary"></i>
+            <h5 class="card-title fw-bold">PPID</h5>
+            <p class="mb-3">Pengelolaan & penyampaian dokumen publik sesuai UU 14/2008.</p>
+            <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#ppidModal">Selengkapnya</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- === MODALS (tetap seperti kode Anda; saya taruh placeholder singkat supaya tombol bekerja) === -->
+  <!-- Modal TTE -->
+  <div class="modal fade" id="tteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title">Tata Cara Pengajuan Tanda Tangan Elektronik (TTE)</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <ol>
+            <li>Instansi pemohon mengirim surat permohonan resmi kepada Kepala Diskominfo Cianjur.</li>
+            <li>Melampirkan fotokopi KTP dan NIP pejabat yang akan memiliki TTE.</li>
+            <li>Diskominfo melakukan verifikasi data & pembuatan sertifikat elektronik.</li>
+            <li>Pemohon akan menerima akun TTE resmi yang dapat digunakan melalui aplikasi.</li>
+          </ol>
+          <p><strong>Kontak:</strong> Bidang Persandian – diskominfo@cianjurkab.go.id</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Subdomain -->
+  <div class="modal fade" id="subdomainModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title">Tata Cara Pengajuan Sub-domain & Hosting</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <ol>
+            <li>Unit kerja mengajukan surat permohonan kepada Kepala Diskominfo Cianjur.</li>
+            <li>Surat dilampiri nama domain yang diinginkan dan penanggung jawab teknis.</li>
+            <li>Bidang Aplikasi & Informatika melakukan verifikasi dan pembuatan akun hosting.</li>
+            <li>Pemohon akan diberi akses ke server dan panduan penggunaan.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Email ASN -->
+  <div class="modal fade" id="emailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-danger text-white">
+          <h5 class="modal-title">Tata Cara Pembuatan Email ASN</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <ol>
+            <li>ASN mengajukan permohonan melalui operator kepegawaian perangkat daerah.</li>
+            <li>Operator mengirim data ke Bidang Aplikasi & Informatika Diskominfo.</li>
+            <li>Email dibuat dengan format <code>nama@cianjurkab.go.id</code>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Cloud -->
+  <div class="modal fade" id="cloudModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-info text-white">
+          <h5 class="modal-title">Tata Cara Pengajuan Penyimpanan Cloud</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <ol>
+            <li>Perangkat daerah mengajukan permohonan akun cloud ke Diskominfo.</li>
+            <li>Menentukan kapasitas penyimpanan dan hak akses pengguna.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Vicon -->
+  <div class="modal fade" id="viconModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-warning text-dark">
+          <h5 class="modal-title">Tata Cara Fasilitasi Video Conference</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <ol>
+            <li>Pemohon mengisi formulir permohonan vicon minimal H-3 sebelum kegiatan.</li>
+            <li>Diskominfo menyiapkan ruang atau akun Zoom resmi.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal PPID -->
+  <div class="modal fade" id="ppidModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-secondary text-white">
+          <h5 class="modal-title">Tata Cara Permohonan Informasi Publik (PPID)</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <ol>
+            <li>Pemohon mengisi formulir permintaan informasi di situs PPID Cianjur.</li>
+            <li>Menyertakan identitas diri (KTP/SIM).</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER (partial) — override CSS di atas memastikan full-width -->
+  <%- include("partials/footer") %>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

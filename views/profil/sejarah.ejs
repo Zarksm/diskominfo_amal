@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sejarah - Diskominfo Cianjur</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* ===============================
+       UMUM
+    =============================== */
+    body {
+      background: #f6f7f8;
+      padding-top: calc(120px + 1cm); /* jarak dari navbar */
+    }
+
+    /* ===============================
+       HEADER HIJAU
+    =============================== */
+    .header-wrapper {
+      padding: 0 2cm;
+      margin-bottom: 30px;
+    }
+
+    .header-sejarah {
+      background: #1abc9c;
+      color: white;
+      padding: 40px 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .breadcrumb {
+      background: none;
+      margin-bottom: 0;
+    }
+
+    .breadcrumb a {
+      color: #fff !important;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+      opacity: 0.9;
+    }
+
+    /* ===============================
+       KONTEN PUTIH
+    =============================== */
+    .content-wrapper {
+      margin: 0 2cm; /* jarak kanan kiri 2cm */
+    }
+
+    .content-section {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      overflow: hidden;
+      padding: 30px;
+    }
+
+    /* ===============================
+       KOLOM HIJAU DALAM KONTEN
+    =============================== */
+    .content-left {
+      background: #e8f6f3;
+      padding: 30px;
+      border-radius: 8px;
+    }
+
+    .content-left h5 {
+      color: #1abc9c;
+      font-weight: 700;
+      margin-top: 20px;
+    }
+
+    /* Gambar di atas teks */
+    .content-left img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    }
+
+    .caption {
+      font-size: 0.95rem;
+      color: #6c757d;
+      margin-top: -10px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    /* ===============================
+       RESPONSIF
+    =============================== */
+    @media (max-width: 992px) {
+      .header-wrapper {
+        padding: 0 1cm;
+      }
+
+      .content-wrapper {
+        margin: 0 1cm;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-top: 160px; /* lebih tinggi agar tidak ketutup navbar */
+      }
+
+      .header-wrapper {
+        padding: 0 20px;
+      }
+
+      .header-sejarah {
+        padding: 28px 20px;
+        text-align: center;
+      }
+
+      .content-wrapper {
+        margin: 0 15px;
+      }
+
+      .content-section {
+        padding: 20px;
+      }
+
+      .content-left {
+        padding: 20px;
+      }
+    }
+
+    footer {
+      margin-top: 80px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <%- include("partials/navbar") %>
+
+  <!-- Header -->
+  <div class="header-wrapper">
+    <header class="header-sejarah">
+      <h2 class="fw-bold mb-2">SEJARAH DISKOMINFO CIANJUR</h2>
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb text-white mb-0">
+          <li class="breadcrumb-item"><a href="/" class="text-white">Profil</a></li>
+          <li class="breadcrumb-item active text-white" aria-current="page">Sejarah</li>
+        </ol>
+      </nav>
+    </header>
+  </div>
+
+  <!-- Konten -->
+  <div class="content-wrapper">
+    <div class="content-section mt-2">
+      <div class="content-left">
+
+        <!-- Gambar di atas teks -->
+        <img src="/image/apel.jpeg" alt="Kegiatan Apel Diskominfo Cianjur">
+        <p class="caption">Kegiatan Apel Pagi Dinas Komunikasi dan Informatika Kabupaten Cianjur</p>
+
+        <p>
+          Dinas Komunikasi dan Informatika Kabupaten Cianjur (Diskominfo Cianjur) dibentuk sebagai perangkat daerah 
+          yang memiliki peran strategis dalam penyelenggaraan urusan pemerintahan di bidang komunikasi, informatika, 
+          persandian, dan statistik.
+        </p>
+        <p>
+          Pembentukan Diskominfo Cianjur didasarkan pada <strong>Peraturan Bupati Cianjur Nomor 74 Tahun 2016</strong> 
+          tentang Kedudukan, Susunan Organisasi, Tugas dan Fungsi, serta Tata Kerja Dinas Komunikasi, Informatika, Persandian, dan Statistik.
+        </p>
+        <p>
+          Sebagai perangkat daerah, Diskominfo Cianjur mempunyai tugas pokok membantu Bupati dalam menyelenggarakan urusan pemerintahan 
+          bidang komunikasi dan informatika, persandian, dan statistik, serta melaksanakan tugas pembantuan sesuai peraturan yang berlaku.
+        </p>
+
+        <h5>A. Fungsi Diskominfo Cianjur</h5>
+        <ol>
+          <li>Perumusan dan penetapan kebijakan di bidang komunikasi dan informatika, persandian, dan statistik.</li>
+          <li>Pelaksanaan kebijakan dan program di bidang komunikasi dan informatika, persandian, dan statistik.</li>
+          <li>Pelaksanaan monitoring, evaluasi, dan pelaporan terhadap penyelenggaraan urusan di bidang komunikasi dan informatika.</li>
+          <li>Penyelenggaraan layanan informasi publik dan pengelolaan data sektoral daerah.</li>
+          <li>Pengembangan dan pengelolaan teknologi informasi pemerintahan, jaringan komunikasi, serta pusat data daerah.</li>
+          <li>Pelaksanaan reformasi birokrasi dan tata kelola administrasi dinas.</li>
+          <li>Tugas lain yang diberikan Bupati sesuai dengan bidang tugasnya.</li>
+        </ol>
+
+        <h5>B. Sumber Daya Manusia</h5>
+        <ul>
+          <li>Jumlah pegawai pada Diskominfo Kabupaten Cianjur Tahun 2025 sebanyak ±45 orang, terdiri dari pejabat struktural, fungsional, dan pelaksana.</li>
+        </ul>
+
+        <h5>C. Gambaran Umum Pelayanan Diskominfo Cianjur</h5>
+        <p><strong>1) Sarana dan Prasarana</strong></p>
+        <ul>
+          <li>Front Office & Ruang Tunggu</li>
+          <li>Media Center Kabupaten Cianjur</li>
+          <li>Ruang Pelayanan Informasi Publik</li>
+          <li>Ruang Command Center</li>
+          <li>Ruang Studio Radio Pemerintah Daerah (Radio Swara Cianjur)</li>
+          <li>Videotron Publik</li>
+          <li>Server Room dan Data Center</li>
+        </ul>
+
+        <p><strong>2) Layanan Kominfo</strong></p>
+        <ol>
+          <li>Layanan Darurat 112</li>
+          <li>Penyediaan dan Pengembangan Website Resmi Pemkab & OPD</li>
+          <li>Layanan Permohonan Informasi Publik (PPID Utama)</li>
+          <li>Layanan Wifi Gratis di Area Publik</li>
+          <li>Layanan Pengaduan Masyarakat</li>
+          <li>Layanan Dokumentasi dan Publikasi Pemerintah Daerah</li>
+          <li>Layanan Penyiaran melalui Radio Swara Cianjur</li>
+          <li>Layanan Pengelolaan Domain Desa dan Sistem Informasi Desa</li>
+          <li>Layanan Keamanan Informasi dan Persandian</li>
+          <li>Layanan Virtual Meeting & Infrastruktur Jaringan Pemerintah</li>
+          <li>Layanan Statistik Sektoral Daerah</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center p-3 mt-5">
+    <p class="mb-0">&copy; 2025 Dinas Komunikasi, Informatika dan Persandian Kabupaten Cianjur.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

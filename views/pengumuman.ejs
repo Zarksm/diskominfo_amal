@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengumuman - Diskominfo Kabupaten Cianjur</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+  background:#f8f9fa;
+  padding-top:140px;
+}
+
+/* HEADER */
+.header-wrapper{
+  padding:0 2cm;
+  margin-bottom:30px;
+}
+.header-box{
+  background:#1abc9c;
+  color:#fff;
+  padding:35px;
+  border-radius:10px;
+}
+
+/* SECTION */
+.pengumuman-section{
+  margin:0 2cm 130px;
+}
+
+/* ITEM */
+.pengumuman-item{
+  border-radius:10px;
+  padding:20px 25px;
+  margin-bottom:16px;
+  cursor:pointer;
+  transition:.25s;
+}
+.pengumuman-item:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 14px rgba(0,0,0,.12);
+}
+
+/* WARNA */
+.penting{
+  background:rgba(220,53,69,.18);
+  border-left:6px solid #dc3545;
+}
+.info{
+  background:rgba(13,110,253,.18);
+  border-left:6px solid #0d6efd;
+}
+.layanan{
+  background:rgba(25,135,84,.18);
+  border-left:6px solid #198754;
+}
+
+.judul{
+  font-weight:600;
+  font-size:1.05rem;
+}
+.meta{
+  font-size:.85rem;
+  color:#555;
+  margin-top:6px;
+}
+
+/* PAGINATION */
+.pagination .page-link{
+  color:#1abc9c;
+}
+.pagination .active .page-link{
+  background:#1abc9c;
+  border-color:#1abc9c;
+  color:#fff;
+}
+
+@media(max-width:768px){
+  .header-wrapper,.pengumuman-section{
+    margin:0 15px;
+  }
+}
+</style>
+</head>
+<body>
+
+<%- include("partials/navbar") %>
+
+<!-- HEADER -->
+<div class="header-wrapper">
+  <div class="header-box">
+    <h2 class="fw-bold mb-1">PENGUMUMAN</h2>
+    <ol class="breadcrumb text-white mb-0">
+      <li class="breadcrumb-item"><a href="/" class="text-white">Beranda</a></li>
+      <li class="breadcrumb-item active text-white">Pengumuman</li>
+    </ol>
+  </div>
+</div>
+
+<!-- DATA -->
+<script>
+const dataPengumuman = [
+  {judul:"Penyesuaian Jadwal Pelayanan Natal dan Tahun Baru",tanggal:"22 Desember 2025",kategori:"PENTING",kelas:"penting"},
+  {judul:"Rekrutmen Tenaga Pendukung Diskominfo",tanggal:"20 Desember 2025",kategori:"INFO",kelas:"info"},
+  {judul:"Jadwal Pelayanan Publik Akhir Tahun",tanggal:"18 Desember 2025",kategori:"LAYANAN",kelas:"layanan"},
+  {judul:"Pemeliharaan Sistem Aplikasi",tanggal:"15 Desember 2025",kategori:"INFO",kelas:"info"},
+  {judul:"Libur Nasional Tahun Baru 2026",tanggal:"12 Desember 2025",kategori:"PENTING",kelas:"penting"},
+  {judul:"Perubahan Jam Operasional",tanggal:"10 Desember 2025",kategori:"LAYANAN",kelas:"layanan"},
+  {judul:"Update Layanan Digital",tanggal:"08 Desember 2025",kategori:"INFO",kelas:"info"}
+];
+</script>
+
+<!-- LIST -->
+<div class="pengumuman-section">
+  <div id="pengumumanList"></div>
+
+  <!-- PAGINATION -->
+  <nav class="mt-4">
+    <ul class="pagination justify-content-center" id="pagination"></ul>
+  </nav>
+</div>
+
+<%- include("partials/footer") %>
+
+<script>
+const perPage = 5;
+let currentPage = 1;
+
+function renderPengumuman(){
+  const list = document.getElementById("pengumumanList");
+  list.innerHTML = "";
+
+  const start = (currentPage-1)*perPage;
+  const end = start + perPage;
+  const items = dataPengumuman.slice(start,end);
+
+  items.forEach(p=>{
+    list.innerHTML += `
+      <div class="pengumuman-item ${p.kelas}" onclick="location.href='/pengumuman-detail'">
+        <div class="d-flex justify-content-between">
+          <div class="judul">${p.judul}</div>
+          <span class="badge ${
+            p.kelas==="penting"?"bg-danger":
+            p.kelas==="info"?"bg-primary":"bg-success"}">
+            ${p.kategori}
+          </span>
+        </div>
+        <div class="meta">📅 ${p.tanggal}</div>
+      </div>
+    `;
+  });
+}
+
+function renderPagination(){
+  const totalPage = Math.ceil(dataPengumuman.length/perPage);
+  const pag = document.getElementById("pagination");
+  pag.innerHTML = "";
+
+  pag.innerHTML += `
+    <li class="page-item ${currentPage===1?'disabled':''}">
+      <a class="page-link" href="#" onclick="changePage(${currentPage-1})">&laquo;</a>
+    </li>
+  `;
+
+  for(let i=1;i<=totalPage;i++){
+    pag.innerHTML += `
+      <li class="page-item ${i===currentPage?'active':''}">
+        <a class="page-link" href="#" onclick="changePage(${i})">${i}</a>
+      </li>
+    `;
+  }
+
+  pag.innerHTML += `
+    <li class="page-item ${currentPage===totalPage?'disabled':''}">
+      <a class="page-link" href="#" onclick="changePage(${currentPage+1})">&raquo;</a>
+    </li>
+  `;
+}
+
+function changePage(page){
+  const totalPage = Math.ceil(dataPengumuman.length/perPage);
+  if(page<1||page>totalPage) return;
+  currentPage = page;
+  renderPengumuman();
+  renderPagination();
+}
+
+renderPengumuman();
+renderPagination();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

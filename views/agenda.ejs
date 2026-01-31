@@ -1,0 +1,137 @@
+<!DOCTYPE html> 
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agenda Kegiatan - Diskominfo Kabupaten Cianjur</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- FONT MENARIK -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+      padding-top: calc(120px + 1cm);
+      font-family: 'Montserrat', sans-serif;
+      background-color: #f8f9fa;
+    }
+
+/* HEADER */
+.header-wrapper {
+  padding: 0 2cm;
+  margin-top: 0;
+  margin-bottom: 30px;
+}
+
+.header-box{
+  background:#1abc9c;
+  color:#fff;
+  padding: 40px 30px;
+  border-radius:10px;
+}
+
+/* SECTION */
+.agenda-section{
+  margin:0 2cm 140px;
+}
+
+/* ITEM */
+.agenda-item{
+  background:#fff;
+  border-radius:12px;
+  padding:22px 25px;
+  margin-bottom:18px;
+  display:flex;
+  gap:20px;
+  transition:.25s;
+  cursor:pointer;
+}
+.agenda-item:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 16px rgba(0,0,0,.1);
+}
+
+/* TULISAN KOSONG */
+.empty-agenda-text{
+  font-family:'Poppins', sans-serif;
+  font-size:24px;
+  font-weight:600;
+  color:#555;
+}
+
+@media(max-width:768px){
+  .header-wrapper,
+  .agenda-section{
+    margin:0 15px;
+  }
+  .agenda-item{
+    flex-direction:column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<%- include("partials/navbar") %>
+
+<!-- HEADER -->
+<div class="header-wrapper">
+  <div class="header-box">
+    <h2 class="fw-bold mb-1">AGENDA KEGIATAN</h2>
+    <ol class="breadcrumb text-white mb-0">
+      <li class="breadcrumb-item">
+        <a href="/" class="text-white">Beranda</a>
+      </li>
+      <li class="breadcrumb-item active text-white">
+        Agenda Kegiatan
+      </li>
+    </ol>
+  </div>
+</div>
+
+<!-- LIST AGENDA -->
+<div class="agenda-section">
+  <div id="agendaList"></div>
+
+  <nav class="mt-4">
+    <ul class="pagination justify-content-center" id="pagination"></ul>
+  </nav>
+</div>
+
+<%- include("partials/footer") %>
+
+<script>
+function renderAgenda(){
+  const list = document.getElementById("agendaList");
+
+  list.innerHTML = `
+    <div class="agenda-item justify-content-center align-items-center text-center" style="min-height:220px;">
+      
+      <div style="width:100%;">
+        
+        <!-- GAMBAR KALENDER -->
+        <img src="https://cdn-icons-png.flaticon.com/512/747/747310.png" 
+             width="90" 
+             style="opacity:0.8; margin-bottom:15px;">
+
+        <!-- TEXT -->
+        <div class="empty-agenda-text">
+          TIDAK ADA AGENDA UNTUK SAAT INI
+        </div>
+
+      </div>
+
+    </div>
+  `;
+
+  document.getElementById("pagination").innerHTML="";
+}
+
+renderAgenda();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

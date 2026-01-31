@@ -1,0 +1,183 @@
+<!-- TOPBAR -->
+<div class="topbar py-1 px-3 d-flex flex-wrap align-items-center justify-content-between">
+  <!-- Tanggal -->
+  <span id="tanggal-navbar" class="fw-bold text-dark small"></span>
+
+  <!-- Kontak & Sosmed -->
+  <div class="d-flex flex-wrap align-items-center text-dark topbar-links">
+    <span class="me-3 topbar-item"><i class="bi bi-telephone me-1"></i>022-4234892</span>
+
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=diskominfo@cianjurkab.go.id" target="_blank" class="text-decoration-none me-3 topbar-item">
+      <i class="bi bi-envelope me-1"></i> diskominfo@cianjurkab.go.id
+    </a>
+    <a href="https://www.facebook.com/dinaskominfocianjur" target="_blank" class="text-decoration-none me-3 topbar-item">
+      <i class="bi bi-facebook me-1"></i>Facebook
+    </a>
+    <a href="https://www.instagram.com/diskominfocianjur/" target="_blank" class="text-decoration-none me-3 topbar-item">
+      <i class="bi bi-instagram me-1"></i>Instagram
+    </a>
+    <a href="https://www.tiktok.com/@diskominfocianjur" target="_blank" class="text-decoration-none me-3 topbar-item">
+      <i class="bi bi-tiktok me-1"></i>Tiktok
+    </a>
+    <a href="https://x.com/diskominfo_cjr" target="_blank" class="text-decoration-none topbar-item">
+      <i class="bi bi-twitter me-1"></i>Twitter
+    </a>
+  </div>
+</div>
+
+<!-- MAIN NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm navbar-custom">
+  <div class="container-fluid d-flex align-items-center justify-content-between px-3">
+
+    <!-- Logo -->
+    <a class="navbar-brand d-flex align-items-center m-0" href="/" style="margin-left:-5px;">
+      <img src="/image/diskominfo.png" class="me-2 logo" alt="Logo Diskominfo">
+    </a>
+
+    <!-- Toggle -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu -->
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link fw-semibold" href="/">BERANDA</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link fw-semibold dropdown-toggle" href="#" data-bs-toggle="dropdown">PROFIL</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="/sejarah">Sejarah</a></li>
+            <li><a class="dropdown-item" href="/visi-misi">Visi & Misi</a></li>
+            <li><a class="dropdown-item" href="/struktur-tupoksi">Struktur & Tupoksi</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item"><a class="nav-link fw-semibold" href="/layanan">LAYANAN</a></li>
+
+         <li class="nav-item dropdown">
+          <a class="nav-link fw-semibold dropdown-toggle" href="#" data-bs-toggle="dropdown">INFORMASI</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="/berita">Berita</a></li>
+            <li><a class="dropdown-item" href="/agenda">Agenda Kegiatan</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link fw-semibold dropdown-toggle" href="#" data-bs-toggle="dropdown">GALERI</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="/galeri-foto">Foto</a></li>
+            <li><a class="dropdown-item" href="/galeri-video">Video</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item"><a class="nav-link fw-semibold" href="/hubungi-kami">HUBUNGI KAMI</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- SCRIPT -->
+<script>
+  const today = new Date();
+  const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  document.getElementById("tanggal-navbar").textContent =
+    today.toLocaleDateString('id-ID', options);
+
+  const currentLocation = window.location.pathname;
+  document.querySelectorAll(".navbar-nav .nav-link").forEach(link => {
+    if (link.getAttribute("href") === currentLocation) {
+      link.classList.add("active");
+    }
+  });
+
+  const navbar = document.querySelector(".navbar-custom");
+  const topbar = document.querySelector(".topbar");
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 50) {
+      navbar.classList.add("scrolled");
+      topbar.classList.add("hide");
+    } else {
+      navbar.classList.remove("scrolled");
+      topbar.classList.remove("hide");
+    }
+  });
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<style>
+  /* ==== FONT GLOBAL (ARIAL) =====*/
+  html, body, * {
+    font-family: Arial, Helvetica, sans-serif !important;
+  }
+
+  .logo { height: 55px; width: auto; }
+
+  /* ===== TOPBAR ===== */
+  .topbar {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    background: #fff;
+    z-index: 1030;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+  .topbar.hide {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  #tanggal-navbar,
+  .topbar-item {
+    font-size: 0.8rem;
+  }
+
+  .topbar-item {
+    color: #333;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+  .topbar-item:hover {
+    color: #0d6efd;
+  }
+
+  /* ===== NAVBAR ===== */
+  .navbar-custom {
+    margin-top: 25px;
+    background-color: #1abc9c !important;
+    transition: background-color 0.4s ease, box-shadow 0.4s ease, margin-top 0.4s ease;
+  }
+  .navbar-custom.scrolled {
+    background-color: #ffffff !important;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    margin-top: 0;
+  }
+
+  .navbar-nav .nav-item {
+    margin-right: 18px;
+  }
+
+  .navbar-custom .nav-link {
+    color: #333;
+    font-size: 0.8rem;
+    letter-spacing: 0.4px;
+    transition: color 0.3s ease;
+  }
+
+  .navbar-custom .navbar-collapse {
+    padding-right: 30px;
+  }
+
+  .navbar-custom .nav-link:hover,
+  .navbar-custom .nav-link.active {
+    color: #0d6efd !important;
+  }
+
+  .topbar-item i {
+    transition: color 0.3s ease;
+  }
+  .topbar-item:hover i {
+    color: #0d6efd;
+  }
+</style>
